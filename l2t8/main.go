@@ -1,10 +1,11 @@
-package l2t8
+package main
 
 import (
 	"fmt"
-	"github.com/beevik/ntp"
 	"os"
 	"time"
+
+	"github.com/beevik/ntp"
 )
 
 const ntpServer = "pool.ntp.org"
@@ -12,8 +13,8 @@ const ntpServer = "pool.ntp.org"
 func main() {
 	t, err := ntp.Time(ntpServer)
 	if err != nil {
-		fmt.Println(err)
+		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
-	fmt.Printf("Time: %v\n", t.Format(time.RFC3339Nano))
+	fmt.Println(t.Format(time.RFC3339Nano))
 }
